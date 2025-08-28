@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E Commerce Site</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+     
+     <header class="header">
+    <div class="logo">ShopMate</div>
+    <nav class="nav" id="nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="cart-icon">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-count">0</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content glass">
+      <h1>Shop the Latest Trends</h1>
+      <p>Discover modern, high-quality products at your fingertips.</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <h2>Featured Products</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img"><img src="Shirt.jpg" alt="Stylish Shirt"></div>
+        <h3>Stylish Shirt</h3>
+        <p>$29.99</p>
+        <button class="btn add-cart">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="Sneaker.png" alt="Sport Sneakers"></div>
+        <h3>Sport Sneakers</h3>
+        <p>$79.99</p>
+        <button class="btn add-cart">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="SmartWatch.jpg" alt="Smart Watch"></div>
+        <h3>Smart Watch</h3>
+        <p>$199.99</p>
+        <button class="btn add-cart">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="Laptop.jpg" alt="Gaming Laptop"></div>
+        <h3>Gaming Laptop</h3>
+        <p>$999.99</p>
+        <button class="btn add-cart">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="phone.png" alt="Smartphone"></div>
+        <h3>Smartphone</h3>
+        <p>$699.99</p>
+        <button class="btn add-cart">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><img src="headphones.png" alt="Wireless Headphones"></div>
+        <h3>Wireless Headphones</h3>
+        <p>$149.99</p>
+        <button class="btn add-cart">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+      At ShopMate, we are passionate about providing high-quality products that combine style, functionality, and value.
+      Our team is dedicated to sourcing the latest trends and ensuring a seamless shopping experience.
+      We pride ourselves on exceptional customer service, fast worldwide shipping, and a commitment to our customers’ satisfaction.
+      Whether you are looking for fashion, electronics, or accessories, ShopMate has something for everyone.
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 ShopMate. All rights reserved.</p>
+  </footer>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+  <script>
+    // Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const nav = document.querySelector('.nav');
+hamburger.addEventListener('click', () => {
+  nav.classList.toggle('active');
+  hamburger.classList.toggle('open');
+});
+
+// Scroll spy
+const links = document.querySelectorAll('.nav a');
+window.addEventListener('scroll', () => {
+  let scrollPos = window.scrollY + 150; // adjust for header
+  links.forEach(link => {
+    const section = document.querySelector(link.getAttribute('href'));
+    if (section.offsetTop <= scrollPos && section.offsetTop + section.offsetHeight > scrollPos) {
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+});
+
+// Cart counter
+const cartButtons = document.querySelectorAll('.add-cart');
+const cartCount = document.querySelector('.cart-count');
+let count = 0;
+
+cartButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    count++;
+    cartCount.textContent = count;
+
+    // Pop animation
+    cartCount.classList.add('pop');
+    setTimeout(() => cartCount.classList.remove('pop'), 300);
+  });
+});
+
+  </script>
+</body>
+</html>
